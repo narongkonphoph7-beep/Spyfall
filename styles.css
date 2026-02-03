@@ -1,0 +1,202 @@
+#action-btn {
+    width: 85%;
+    max-width: 400px;
+    padding: 20px 40px;
+    font-size: 24px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+#action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+#action-btn:active {
+    transform: scale(0.98);
+}
+
+#place-img {
+    width: 70%;
+    max-width: 250px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 auto 15px auto;
+    border: 2px solid rgb(255, 255, 255);
+    display: none; /* ซ่อนก่อนจนกว่าจะเปิดเผย */
+}
+
+#startGame {
+    margin: 180px auto 10px auto;
+    background-color: #2196F3; /* Green */
+    color: white;
+    width: 15%;
+}
+
+body {
+            margin: 0;
+            font-family: 'Sarabun', sans-serif;
+            text-align: center;
+            background-color: #1a1a1a;
+            color: white;
+            padding: 20;
+        }
+
+        .container {
+            
+            max-width: 1215px;        /* เพิ่มจาก 1089px เป็น 1400px หรือเปลี่ยนเป็น 90vw */
+            margin: auto;
+            background: #333;
+            padding: 40px;            /* เพิ่ม padding ให้กล่องดูใหญ่ขึ้น */
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            margin-top: 50px;
+
+            /* ปรับการแสดงผลภาพพื้นหลังให้เห็นทั้งภาพ (ไม่ครอป) */
+            background-image: url('S__2998280.jpg');
+            background-size: contain;        /* <-- ตรงนี้เปลี่ยนจาก cover เป็น contain */
+            background-repeat: no-repeat;    /* ป้องกันการซ้ำ */
+            background-position: center top; /* ปรับตำแหน่ง ให้เห็นส่วนสำคัญของภาพ (เปลี่ยนตามต้องการ) */
+
+            /* ทำ overlay ให้ข้อความอ่านง่าย */
+            position: relative;
+            overflow: hidden;
+
+            /* ใช้ viewport height เพื่อให้กล่องใหญ่ขึ้นตามหน้าจอ */
+            min-height: 78.5vh;        /* แนะนำ: 70-90vh ตามต้องการ */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* overlay เล็กๆ เพื่อให้ตัวอักษรอ่านง่ายขึ้น */
+        .container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        /* ให้เนื้อหาภายในอยู่เหนือ overlay */
+        .container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #ff5252;
+        }
+
+        input {
+            font-size: 20px;
+            padding: 10px;
+            width: 80px;
+            text-align: center;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* สไตล์กล่องความลับ */
+        .role-card {
+            width: 300px;
+            height: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            border: 2px solid #2A7B9B;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            display: none;
+            
+        }
+
+        .role-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 10px 0;
+        }
+
+        .spy-text {
+            color: #ff5252;
+            font-size: 32px;
+        }
+
+        /* Spy ตัวใหญ่ๆ สีแดง */
+        .place-text {
+            font-size: 18px;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        /* สไตล์รูปภาพ */
+#place-img {
+    width: 70%;
+    max-width: 250px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 auto 15px auto;
+    border: 2px solid rgb(255, 255, 255);
+    display: none; /* ซ่อนก่อนจนกว่าจะเปิดเผย */
+}
+
+/* ปรับสำหรับหน้าจอเล็ก */
+@media (max-width: 600px) {
+    .container {
+        min-height: 60vh;    /* ลดสำหรับมือถือ */
+        padding: 30px 16px;
+        max-width: 95vw;
+    }
+}
+.number-input {
+    display: inline-block;
+    width: 80px; /* ปรับความกว้างตามต้องการ */
+    text-align: center;
+    vertical-align: middle;
+}
+.quantity {
+    display: inline-block;
+    font-size: 20px;
+    margin-left: 10px;
+    vertical-align: middle;
+    
+}
+.input-group {
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+
+
+

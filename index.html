@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมจับ Spy (Spyfall)</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <div id="setup-screen" class="container"> <!-- เพิ่ม id เพื่อที่ startGame จะซ่อนได้ -->
+        <h1>🕵️‍♂️ Spyfall</h1>      
+            <h3>จำนวนผู้เล่น</h3>
+            <div class="input-group">
+            <input type="number" id="player-count" value="4" min="3" aria-label="จำนวนผู้เล่น" class="number-input"> 
+            <span class="quantity">คน</span>
+            </div>
+            <br>
+            <button id="startGame" onclick="startGame()" aria-label="เริ่มเกม">
+                เริ่มเกม
+            </button>
+    </div>
+
+    <div id="game-screen" style="display: none;" class="screen">
+            <h2 id="status-text">ส่งมือถือให้ผู้เล่นคนที่ 1</h2>
+            <p style="color: #888; font-size: 14px;">(ห้ามแอบดูนะ!)</p>
+
+            <div id="secret-card" class="role-card">
+            <img id="place-img" src="" alt="รูปสถานที่">
+
+            <div id="role-display" class="role-text"></div>
+            <div id="place-display" class="place-text"></div>
+            </div>
+
+            <button id="action-btn" onclick="handleButtonClick()">👁️ กดเพื่อดูบทบาท</button>
+     
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
